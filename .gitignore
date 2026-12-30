@@ -32,6 +32,7 @@ wandb/
 
 # Local deployments and private inputs
 .runtime/
+.pi/
 photos/
 *.sock
 *.tar.gz

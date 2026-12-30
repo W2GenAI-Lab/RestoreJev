@@ -1,12 +1,12 @@
-# The router, training code and 18 non-diffusion tools share .venv.
--r requirements/tools.txt
+# The router, training code and 21 non-diffusion tools share .venv.
+-r scripts/requirements/tools.txt
 transformers==5.20.2
 peft==0.20.0
 qwen_vl_utils==0.0.14
 decord==0.6.0
 accelerate>=1.3.0
 safetensors>=0.4.5
-# deploy.sh installs the patched ms-swift checkout in the same transaction.
+# scripts/deploy.sh installs the patched ms-swift checkout in the same transaction.
 
 # Image I/O & evaluation
 scikit-image>=0.24.0

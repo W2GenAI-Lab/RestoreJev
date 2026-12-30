@@ -38,7 +38,7 @@ def main():
     paths(home)
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", USE_HF="1")
     if not all(Path(os.environ[key]).is_file() for key in ("RJ_TOOL_PY", "RJ_DIFF_PY")):
-        raise SystemExit("Run bash deploy.sh install first.")
+        raise SystemExit("Run bash scripts/deploy.sh install first.")
     if not (Path(os.environ["RJ_QWEN"]) / "config.json").is_file():
         raise SystemExit("Missing model files. Run python3 -m tools.download_weights --dest weights first.")
     ensure_adapter(home, allow_download=False)

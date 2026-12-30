@@ -1,5 +1,5 @@
 RestoreJev
 Copyright 2026 W2GenAI-Lab (HKUST(GZ) & HKUST)
 
-The patch in patches/ modifies ms-swift revision 680df5c670d7e8add906ac49381d603869410612.
+The patch in scripts/patches/ modifies ms-swift revision 680df5c670d7e8add906ac49381d603869410612.
 https://github.com/modelscope/ms-swift

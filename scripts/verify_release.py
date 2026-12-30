@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-CONFIGS = Path(__file__).resolve().parents[1] / "configs"
+CONFIGS = Path(__file__).resolve().parent / "configs"
 
 
 def manifest(path):

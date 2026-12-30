@@ -10,33 +10,6 @@
 
 https://github.com/user-attachments/assets/26c2af2e-e007-4b5d-99db-12878e45ca70
 
-<details>
-<summary>See the two edits and the stopping decision</summary>
-
-<table>
-  <thead><tr>
-    <th align="center" width="33.333%">Input</th>
-    <th align="center" width="33.333%">After MPRNet</th>
-    <th align="center" width="33.333%">After DehazeFormer</th>
-  </tr></thead>
-  <tbody>
-    <tr>
-      <td align="center"><img src="assets/t0_s0.jpg" alt="Rain and haze" width="100%" /></td>
-      <td align="center"><img src="assets/t0_s1.jpg" alt="Derained" width="100%" /></td>
-      <td align="center"><img src="assets/t0_s2.jpg" alt="Dehazed" width="100%" /></td>
-    </tr>
-    <tr>
-      <td align="center">13.39 dB</td>
-      <td align="center">14.52 dB</td>
-      <td align="center">21.79 dB · STOP</td>
-    </tr>
-  </tbody>
-</table>
-
-*Rain and haze on MiO100. With the fidelity goal, RestoreJev first removes rain, then clears haze and stops. [Inspect each decision](https://w2genai-lab.github.io/RestoreJev/#trace-demo).*
-
-</details>
-
 ## 👥 Authors
 
 [**Song Fei**](https://feisong123.github.io/)¹ · [**Tian Ye**](https://owen718.github.io/)¹ · **Sicheng Yang**¹ · **Wenxue Li**¹ · [**Lei Zhu**](https://sites.google.com/site/indexlzhu/home)<sup>1,2*</sup>
@@ -66,6 +39,30 @@ Baseline quality comes from the cited papers. The timing experiments use a
 replacement language planner for both baselines. [Explore the results](https://w2genai-lab.github.io/RestoreJev/#results).
 
 ## 🎨 Gallery
+
+### Removing rain and haze
+
+<table>
+  <thead><tr>
+    <th align="center" width="33.333%">Input</th>
+    <th align="center" width="33.333%">After MPRNet</th>
+    <th align="center" width="33.333%">After DehazeFormer</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="assets/t0_s0.jpg" alt="Rain and haze" width="100%" /></td>
+      <td align="center"><img src="assets/t0_s1.jpg" alt="Derained" width="100%" /></td>
+      <td align="center"><img src="assets/t0_s2.jpg" alt="Dehazed" width="100%" /></td>
+    </tr>
+    <tr>
+      <td align="center">13.39 dB</td>
+      <td align="center">14.52 dB</td>
+      <td align="center">21.79 dB · STOP</td>
+    </tr>
+  </tbody>
+</table>
+
+*Rain and haze on MiO100. With the fidelity goal, RestoreJev first removes rain, then clears haze and stops. [Inspect each decision](https://w2genai-lab.github.io/RestoreJev/#trace-demo).*
 
 ### Restoring a low-light scene
 
@@ -126,6 +123,10 @@ reruns, balanced RestoreJev and the reference. [Compare all three goals on the f
 
 ![Candidate evaluation and the RestoreJev decision loop](assets/method.png)
 
+During training, RestoreJev learns from the best outcome along each sequence of edits.
+In a rainy night scene, removing rain gives the largest immediate gain,
+but brightening the scene first leads to a better final result.
+
 After each edit, Qwen3.5-9B with the RestoreJev adapter scores all actions
 again. The loop ends when the model selects STOP or reaches six decisions.
 
@@ -138,11 +139,11 @@ Start on Linux x86-64 with Git and Python 3.11 (including `venv`).
 ```bash
 git clone https://github.com/W2GenAI-Lab/RestoreJev.git
 cd RestoreJev
-bash deploy.sh install
+bash scripts/deploy.sh install
 ```
 
 The installer creates `.venv` for the [router](requirements.txt)
-and 21 tools. Only OSEDiff and PiSA-SR need [older libraries](requirements/diffusion.txt),
+and 21 tools. Only OSEDiff and PiSA-SR need [older libraries](scripts/requirements/diffusion.txt),
 so they share `.venv-diffusion`. The installer checks out the upstream code and
 applies the ms-swift patch. All commands below select their own environment.
 

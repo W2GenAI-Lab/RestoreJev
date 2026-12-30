@@ -5,21 +5,28 @@ Run the commands below from the repository root.
 <details>
 <summary>Run the optional local server or connect Pi</summary>
 
-For repeated requests, start `bash deploy.sh serve` after [installation and weight download](../README.md#quick-start).
+For repeated requests, start `bash scripts/deploy.sh serve` after [installation and weight download](../README.md#quick-start).
 From a second terminal in the repository, put an image in `photos/` and run
 
 ```bash
-./rj.sh status
-./rj.sh decide photo.png --goal balanced
-./rj.sh restore photo.png restored.png --goal balanced
+bash scripts/rj.sh status
+bash scripts/rj.sh decide photo.png --goal balanced
+bash scripts/rj.sh restore photo.png restored.png --goal balanced
 ```
 
 Press Ctrl-C to stop the server. See [toolbox setup](toolbox.md) for
 CPU-only operations, custom weight paths and checks.
 
-For Pi, activate the main environment with `source .venv/bin/activate`
-and start Pi from the repository root. The [skill](../.pi/skills/restorejev/SKILL.md)
-can call the running server from the same user account. For example, enter
+To use the optional [Pi skill](../tools/skills/restorejev/SKILL.md), run these
+commands once in your checkout.
+
+```bash
+mkdir -p .pi/skills
+cp -R tools/skills/restorejev .pi/skills/
+```
+
+Activate the main environment with `source .venv/bin/activate` and start Pi
+from the repository root. Try
 `/skill:restorejev restore photo.png using the balanced goal`.
 
 The [integrated toolbox](../restorejev/toolbox.py) starts a worker on demand.

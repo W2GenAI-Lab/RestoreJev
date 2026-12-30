@@ -50,7 +50,7 @@ def checkout(key, target):
             run(*git, "sparse-checkout", "set", "--cone", *paths)
         run(*git, "checkout", "--quiet", "--detach", revision)
         if key == "SWIFT":
-            run(*git, "apply", ROOT / "patches/ms-swift-680df5c.patch")
+            run(*git, "apply", ROOT / "scripts/patches/ms-swift-680df5c.patch")
         dest.rename(target)
 
 
@@ -186,7 +186,7 @@ def main():
         return
     if mode == "all" and args.action != "install":
         if sys.platform != "linux" or env["RJ_DEVICE"] != "cuda":
-            raise SystemExit("Full deployment needs Linux with NVIDIA CUDA. For CPU use bash deploy.sh core --device cpu.")
+            raise SystemExit("Full deployment needs Linux with NVIDIA CUDA. For CPU use bash scripts/deploy.sh core --device cpu.")
         ensure_adapter(home, allow_download=args.action == "up")
     install = args.action in ("install", "up", "core", "cpu")
     tool = Path(env["RJ_TOOL_PY"])
@@ -201,18 +201,18 @@ def main():
             for key in ("PISA", "SWIFT"):
                 checkout(key, Path(env["RJ_" + key]))
             environment(home, ".venv", "-e", ".[cpu]", "-r", "requirements.txt", "-e", env["RJ_SWIFT"])
-            environment(home, ".venv-diffusion", "-r", "requirements/diffusion.txt")
+            environment(home, ".venv-diffusion", "-r", "scripts/requirements/diffusion.txt")
         else:
-            environment(home, ".venv", "-e", ".", "-r", "requirements/tools.txt")
+            environment(home, ".venv", "-e", ".", "-r", "scripts/requirements/tools.txt")
         if args.action == "install":
             print(f"Dependencies installed in {home}.")
             return
         run(tool, "scripts/fetch_tools.py", mode)
     if not tool.is_file():
-        raise SystemExit("No installed runtime. Run bash deploy.sh install first.")
+        raise SystemExit("No installed runtime. Run bash scripts/deploy.sh install first.")
     if mode == "all":
         if not (Path(env["RJ_QWEN"])/"config.json").is_file():
-            raise SystemExit("Run bash deploy.sh install and python3 -m tools.download_weights --dest weights first.")
+            raise SystemExit("Run bash scripts/deploy.sh install and python3 -m tools.download_weights --dest weights first.")
         run(tool, "-c", "from restorejev.router import RestoreJevRouter")
     run(tool, "scripts/tool_config.py", mode, *(["--smoke"] if args.action == "smoke" else []))
     if args.action in ("doctor", "smoke"):

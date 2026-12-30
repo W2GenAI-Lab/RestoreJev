@@ -136,7 +136,7 @@ class DeployTests(unittest.TestCase):
             self.assertEqual(set(specs), {".venv", ".venv-diffusion"})
             self.assertIn("requirements.txt", specs[".venv"])
             self.assertIn(os.environ["RJ_SWIFT"], specs[".venv"])
-            self.assertIn("requirements/diffusion.txt", specs[".venv-diffusion"])
+            self.assertIn("scripts/requirements/diffusion.txt", specs[".venv-diffusion"])
             adapter.assert_not_called()
             run.assert_not_called()
             launch.assert_not_called()
@@ -211,10 +211,10 @@ class DeployTests(unittest.TestCase):
     def test_plan_is_offline(self):
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ, RJ_HOME=str(Path(tmp)/"unused"))
-            result = subprocess.check_output(["bash","deploy.sh","plan"], cwd=ROOT, env=env, text=True)
+            result = subprocess.check_output(["bash","scripts/deploy.sh","plan"], cwd=ROOT, env=env, text=True)
             self.assertIn("4KAgent", result)
             self.assertIn(ADAPTER_REPO, result)
-            core = subprocess.check_output(["bash","deploy.sh","plan","--core"], cwd=ROOT, env=env, text=True)
+            core = subprocess.check_output(["bash","scripts/deploy.sh","plan","--core"], cwd=ROOT, env=env, text=True)
             self.assertNotIn(ADAPTER_REPO, core)
             self.assertFalse(Path(env["RJ_HOME"]).exists())
 

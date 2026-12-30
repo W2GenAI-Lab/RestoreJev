@@ -3,7 +3,7 @@
 ## First run
 
 Follow the [quick start](../README.md#quick-start) for installation, weights
-and a single restoration. `bash deploy.sh install` checks out the upstream
+and a single restoration. `bash scripts/deploy.sh install` checks out the upstream
 code under `.runtime/`. It uses uv if available, or Python 3.11 with venv
 and pip. The router, 18 neural tools and three brightness operators share
 `.venv`. OSEDiff and PiSA-SR use `.venv-diffusion` because they require
@@ -16,7 +16,7 @@ python3 -m tools.download_weights --dest weights  # Download all models
 ```
 
 The default adapter directory is `weights/RestoreJev-HF`. The downloader verifies
-all three files against [adapter.sha256](../configs/adapter.sha256). To change
+all three files against [adapter.sha256](../scripts/configs/adapter.sha256). To change
 the destination for both download and inference, set `RJ_WEIGHT_DIR` once.
 
 ```bash
@@ -35,7 +35,7 @@ export RJ_WEIGHTS=/path/to/pretrained_ckpts
 export RJ_QWEN=/path/to/Qwen3.5-9B
 export RJ_SD=/path/to/stable-diffusion-2-1-base
 export RJ_ADAPTER=/path/to/RestoreJev-HF
-bash deploy.sh
+bash scripts/deploy.sh
 ```
 
 To use a downloaded upstream tarball instead, set `RJ_ARCHIVE` to its location.
@@ -48,7 +48,7 @@ report covering all 22 files, including the RIDCP and RAM auxiliaries.
 
 | Asset | Source and revision |
 | --- | --- |
-| RestoreJev LoRA and scoring head | [W2GenAI/RestoreJev](https://huggingface.co/W2GenAI/RestoreJev) · [file hashes](../configs/adapter.sha256) |
+| RestoreJev LoRA and scoring head | [W2GenAI/RestoreJev](https://huggingface.co/W2GenAI/RestoreJev) · [file hashes](../scripts/configs/adapter.sha256) |
 | 12 neural model families | [4KAgent](https://github.com/taco-group/4KAgent/tree/04179ffed12c1db64890a48ac6d51ae4abeaee37) · 04179ff |
 | PiSA-SR VAE helpers | [PiSA-SR](https://github.com/csslc/PiSA-SR/tree/9c76e12e261d1980148738a0cff41e5e27d18c9f) · 9c76e12 |
 | Decision template | [ms-swift](https://github.com/modelscope/ms-swift/tree/680df5c670d7e8add906ac49381d603869410612) · 680df5c plus the bundled patch |
@@ -60,7 +60,7 @@ report covering all 22 files, including the RIDCP and RAM auxiliaries.
 The Hugging Face page flags the 19.2 GB toolbox archive. Prefer verified local
 weights when available. The [downloader](../scripts/fetch_tools.py) pins the
 archive revision and SHA-256, copies only regular files named in the
-[manifest](../configs/toolbox.sha256), and verifies each digest before use.
+[manifest](../scripts/configs/toolbox.sha256), and verifies each digest before use.
 Unrelated entries are skipped. Workers force PyTorch's weights-only loader.
 Hash checks establish file identity. Use trusted sources and follow each
 upstream project's distribution and access requirements.
@@ -75,18 +75,18 @@ the tokenizer and `RJ_SWIFT` only for an already patched checkout.
 ## Test, start and stop
 
 ```bash
-bash deploy.sh install
+bash scripts/deploy.sh install
 python3 -m tools.download_weights
-bash deploy.sh doctor
-bash deploy.sh smoke
-bash deploy.sh serve
+bash scripts/deploy.sh doctor
+bash scripts/deploy.sh smoke
+bash scripts/deploy.sh serve
 ```
 
 For a CPU-only neural tool server on macOS or Linux, run
-`bash deploy.sh core --device cpu`. For only the three brightness operators,
-run `bash deploy.sh cpu`. To prefetch the core model files separately, use
+`bash scripts/deploy.sh core --device cpu`. For only the three brightness operators,
+run `bash scripts/deploy.sh cpu`. To prefetch the core model files separately, use
 `python3 -m tools.download_weights --core`.
-The core server exposes 21 actions through `./rj.sh apply`. The full model needs all 23
+The core server exposes 21 actions through `bash scripts/rj.sh apply`. The full model needs all 23
 tools as well as the router. The three classical tools use HSV value-channel
 gamma, shift or CLAHE. The other tools run in isolated processes, exchanging
 file paths and JSON over private pipes. The local client uses a Unix socket.
@@ -96,13 +96,13 @@ Set `RJ_SOCKET` in both terminals to override the default.
 128 × 128 numerical fixture and fails on missing models or invalid dimensions.
 `status` lists configured tools. A lazy worker loads its model on first use.
 Stop the foreground server with Ctrl-C. For preloading, use
-`RJ_KEEP=20 RJ_PRELOAD=1 bash deploy.sh serve` only with adequate GPU memory.
+`RJ_KEEP=20 RJ_PRELOAD=1 bash scripts/deploy.sh serve` only with adequate GPU memory.
 The default holds one neural worker in memory and may reload models between
 decisions. The launcher's offline mode applies to `serve` after installation.
 
 ## Exact tool settings
 
-The [YAML specification](../configs/toolbox_23.yaml) maps each tool to its
+The [YAML specification](../scripts/configs/toolbox_23.yaml) maps each tool to its
 checkpoint relative to `pretrained_ckpts`. The [action list](../restorejev/actions.py)
 sets the option order for inference.
 
