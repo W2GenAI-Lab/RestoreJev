@@ -48,7 +48,7 @@ report covering all 22 files, including the RIDCP and RAM auxiliaries.
 
 | Asset | Source and revision |
 | --- | --- |
-| RestoreJev LoRA and scoring head | [RestoreJev weights](../README.md#model-weights) · [file hashes](../configs/adapter.sha256) |
+| RestoreJev LoRA and scoring head | [W2GenAI/RestoreJev](https://huggingface.co/W2GenAI/RestoreJev) · [file hashes](../configs/adapter.sha256) |
 | 12 neural model families | [4KAgent](https://github.com/taco-group/4KAgent/tree/04179ffed12c1db64890a48ac6d51ae4abeaee37) · 04179ff |
 | PiSA-SR VAE helpers | [PiSA-SR](https://github.com/csslc/PiSA-SR/tree/9c76e12e261d1980148738a0cff41e5e27d18c9f) · 9c76e12 |
 | Decision template | [ms-swift](https://github.com/modelscope/ms-swift/tree/680df5c670d7e8add906ac49381d603869410612) · 680df5c plus the bundled patch |

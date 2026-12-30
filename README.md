@@ -2,7 +2,7 @@
 
 <h1>🖼️ RestoreJev<br/><sub>Learning Agentic Image Restoration with System One Decisions</sub></h1>
 
-### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://w2genai-lab.github.io/RestoreJev/assets/RestoreJev.pdf) · [**🤗 Models**](#model-weights) · [**▶ Video**](https://w2genai-lab.github.io/RestoreJev/#video)
+### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://w2genai-lab.github.io/RestoreJev/assets/RestoreJev.pdf) · [**🤗 Models**](https://huggingface.co/W2GenAI/RestoreJev) · [**▶ Video**](https://w2genai-lab.github.io/RestoreJev/#video)
 
 [Quick start](#quick-start) · [Interactive gallery](https://w2genai-lab.github.io/RestoreJev/#gallery) · [Toolbox](docs/toolbox.md)
 
@@ -143,13 +143,12 @@ applies the ms-swift patch. All commands below select their own environment.
 
 ### 2. Download weights
 
-The public adapter is pending release on Hugging Face. If you have a local copy, set `RJ_ADAPTER` to the directory containing the adapter, configuration and scoring head before running the downloader.
-
 ```bash
 python3 -m tools.download_weights --dest weights
 ```
 
-This prepares the RestoreJev adapter, Qwen3.5-9B, the 4KAgent toolbox, SD 2.1 base and the BERT tokenizer in
+The downloader fetches the [RestoreJev adapter and scoring head](https://huggingface.co/W2GenAI/RestoreJev),
+Qwen3.5-9B, the 4KAgent toolbox, SD 2.1 base and the BERT tokenizer into
 `weights/`. Expect about 47 GB of downloads plus space for extraction.
 Use `--dry-run` to list [sources and paths](docs/toolbox.md) or
 `--adapter-only` to download just RestoreJev (3.28 GB).
