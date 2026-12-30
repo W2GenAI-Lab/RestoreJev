@@ -2,19 +2,13 @@
 
 <h1>🖼️ RestoreJev<br/><sub>Learning Agentic Image Restoration with System One Decisions</sub></h1>
 
-### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://w2genai-lab.github.io/RestoreJev/assets/RestoreJev.pdf) · [**🤗 Models**](https://huggingface.co/W2GenAI/RestoreJev) · [**▶ Video**](https://w2genai-lab.github.io/RestoreJev/#video)
+### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://w2genai-lab.github.io/RestoreJev/assets/RestoreJev.pdf) · [**🤗 Models**](https://huggingface.co/W2GenAI/RestoreJev)
 
 [Quick start](#quick-start) · [Interactive gallery](https://w2genai-lab.github.io/RestoreJev/#gallery) · [Toolbox](docs/toolbox.md)
 
 </div>
 
-<p align="center">
-  <a href="https://w2genai-lab.github.io/RestoreJev/#video">
-    <img src="assets/video/RestoreJev-film-poster.jpg" width="640" alt="Play the RestoreJev video. Which comes first, removing rain or clearing haze?" />
-  </a>
-  <br />
-  <a href="https://w2genai-lab.github.io/RestoreJev/#video"><strong>▶ Watch the 52-second video</strong></a> · <a href="https://raw.githubusercontent.com/W2GenAI-Lab/RestoreJev/main/assets/video/RestoreJev-film-1080p.mp4">MP4 (1080p)</a> · English visuals with optional Chinese subtitles
-</p>
+https://github.com/user-attachments/assets/26c2af2e-e007-4b5d-99db-12878e45ca70
 
 <details>
 <summary>See the two edits and the stopping decision</summary>
