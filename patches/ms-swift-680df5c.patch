@@ -1,0 +1,141 @@
+diff --git a/swift/model/constant.py b/swift/model/constant.py
+index ec21246..9e06f48 100644
+--- a/swift/model/constant.py
++++ b/swift/model/constant.py
+@@ -145,6 +145,7 @@ class RMModelType:
+ 
+ 
+ class MLLMModelType:
++    generic_decision_vl = 'generic_decision_vl'
+     moss_vl = 'moss_vl'
+     qwen_vl = 'qwen_vl'
+     qwen_audio = 'qwen_audio'
+diff --git a/swift/model/decision_head.py b/swift/model/decision_head.py
+index c288193..676e638 100644
+--- a/swift/model/decision_head.py
++++ b/swift/model/decision_head.py
+@@ -517,13 +517,19 @@ class JevVerbalizerHead(ScoringHead):
+         """
+         noul_words = ['false', 'true']
+         score_words = ['0', '1', '2', '3', '4', '5']
+-        choice_words = list(string.ascii_uppercase[:16])  # A..P
++        # RestoreJev: DECISION_CHOICE_SLOTS (default 16, A..P) widens the random-init choice head up
++        # to 26 letters, matching the template's A..Z option rendering. Pretrained JEV heads keep 16.
++        n_choice = int(os.environ.get('DECISION_CHOICE_SLOTS', '16'))
++        if not 2 <= n_choice <= 26:
++            raise ValueError(f'DECISION_CHOICE_SLOTS must be in [2, 26], got {n_choice}')
++        choice_words = list(string.ascii_uppercase[:n_choice])
+ 
+         verbalizer_ids = [
+             cls._resolve_verbalizer_token_id(tokenizer, w) for w in noul_words + score_words + choice_words
+         ]
+         bias = [0.0] * len(verbalizer_ids)
+         ranges = dict(cls.DEFAULT_RANGES)
++        ranges['choice'] = (len(noul_words) + len(score_words), len(verbalizer_ids))
+         temperatures = dict(cls.DEFAULT_TEMPERATURES)
+         return cls(bias, verbalizer_ids, ranges, temperatures, head_temperature=1.0)
+ 
+diff --git a/swift/model/models/decision.py b/swift/model/models/decision.py
+index 10aedeb..dadb2dd 100644
+--- a/swift/model/models/decision.py
++++ b/swift/model/models/decision.py
+@@ -494,6 +494,56 @@ class GenericDecisionLoader(ScoringModelLoader):
+         return model
+ 
+ 
++def _alias_qwen3_5_conditional_visual() -> None:
++    """Expose ``Qwen3_5ForConditionalGeneration.visual`` for the Qwen2VL loader path.
++
++    transformers>=5.19 keeps the vision tower on the inner ``Qwen3_5Model``
++    (``model.model.visual``); swift's Qwen2VLLoader patches ``model.visual`` directly,
++    so without this alias loading a Qwen3.5 VL backbone raises AttributeError.
++    """
++    try:
++        from transformers import Qwen3_5ForConditionalGeneration as _CG
++    except Exception:
++        return
++    if not hasattr(_CG, 'visual'):
++        _CG.visual = property(lambda self: self.model.visual)
++
++
++_alias_qwen3_5_conditional_visual()
++
++
++class GenericDecisionVLLoader(JevModelLoader):
++    """Decision head on the multimodal Qwen3.5 backbone.
++
++    Same loading path as JevModelLoader (vision tower, ``get_rope_index``), but the
++    head is random-initialised from the tokenizer instead of strict-loaded from a
++    published ``decision_head.json``; used to train a fresh image-choice router.
++    """
++
++    head_cls = JevVerbalizerHead
++
++    def get_model(self, model_dir: str, config: PretrainedConfig, processor: Processor,
++                  model_kwargs) -> PreTrainedModel:
++        model = Qwen3_5Loader.get_model(self, model_dir, config, processor, model_kwargs)
++        tokenizer = self._get_tokenizer(processor)
++        head = self.head_cls.from_tokenizer(tokenizer, config=config)
++        self.attach_scoring_head(model, head)
++        from swift.model.decision_head import maybe_load_trained_scoring_head
++        maybe_load_trained_scoring_head(model, model_dir)
++        return model
++
++
++register_model(
++    ModelMeta(
++        MLLMModelType.generic_decision_vl, [],
++        GenericDecisionVLLoader,
++        template=TemplateType.generic_decision_vl,
++        task_type='decision',
++        model_arch=ModelArch.qwen3_5,
++        architectures=[],
++        tags=['vision', 'decision']))
++
++
+ register_model(
+     ModelMeta(
+         LLMModelType.generic_decision, [],
+diff --git a/swift/template/constant.py b/swift/template/constant.py
+index b94096c..0497147 100644
+--- a/swift/template/constant.py
++++ b/swift/template/constant.py
+@@ -147,6 +147,7 @@ class RMTemplateType:
+ 
+ 
+ class MLLMTemplateType:
++    generic_decision_vl = 'generic_decision_vl'
+     moss_vl = 'moss_vl'
+     qwen_vl = 'qwen_vl'
+     qwen_audio = 'qwen_audio'
+diff --git a/swift/template/templates/decision.py b/swift/template/templates/decision.py
+index 773d0b9..c62ff32 100644
+--- a/swift/template/templates/decision.py
++++ b/swift/template/templates/decision.py
+@@ -139,6 +139,26 @@ class GenericDecisionTemplate(DecisionTemplate, Template):
+     _error_prefix = 'Decision'
+ 
+ 
++class GenericDecisionVLTemplate(DecisionTemplate, Qwen3_5Template):
++    """Decision S1 prompt layout encoded through the Qwen3.5 multimodal path.
++
++    Used when a decision model must *see* images (e.g. choosing among restored
++    candidates): the text-only ``generic_decision`` template renders ``<image>``
++    literally and never calls the vision encoder.
++    """
++
++    _error_prefix = 'DecisionVL'
++
++
++register_template(
++    TemplateMeta(
++        MLLMTemplateType.generic_decision_vl,
++        prefix=[],
++        prompt=['{{QUERY}}'],
++        chat_sep=None,
++        template_cls=GenericDecisionVLTemplate,
++        default_system=None))
++
+ register_template(
+     TemplateMeta(
+         LLMTemplateType.generic_decision,

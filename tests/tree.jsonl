@@ -1,0 +1,1 @@
+{"scores":{"fidelity":{"s":0,"a":0.15,"b":0.05,"c":0.5}},"edges":{"s":{"ridcp":"a","bright_shift":"b"},"b":{"ridcp":"c"}},"image_paths":{"s":"input.png","b":"brightened.png"},"supervised_nodes":{"fidelity":["s","b"]}}

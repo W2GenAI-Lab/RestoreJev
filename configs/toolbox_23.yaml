@@ -1,0 +1,125 @@
+# RestoreJev 23-Tool Subset Specification
+# Strict 23-tool subset of the 4KAgent restoration toolbox using identical pretrained weights.
+# Paths are relative to the 4KAgent pretrained_ckpts folder. See docs/toolbox.md.
+# For decision-time option order use restorejev.actions.ACTION_SPACE_24.
+# Total action space = 23 specialist tools + STOP = 24 typed actions.
+
+toolbox_name: restorejev_23
+num_tools: 23
+num_actions: 24 # including STOP
+
+categories:
+  motion_deblur:
+    - id: restormer_motion
+      display: Restormer (motion)
+      option_text: "motion deblurring (Restormer)"
+      checkpoint: "Restormer/motion_deblurring.pth"
+    - id: xrestormer_motion
+      display: X-Restormer (motion)
+      option_text: "motion deblurring (X-Restormer)"
+      checkpoint: "X-Restormer/deblur_300k.pth"
+
+  defocus_deblur:
+    - id: restormer_defocus
+      display: Restormer (defocus)
+      option_text: "defocus deblurring (Restormer)"
+      checkpoint: "Restormer/single_image_defocus_deblurring.pth"
+    - id: lakdnet
+      display: LaKDNet
+      option_text: "defocus deblurring (LaKDNet)"
+      checkpoint: "LaKDNet/train_on_dpdd_l.pth"
+    - id: drbnet
+      display: DRBNet
+      option_text: "defocus deblurring (DRBNet)"
+      checkpoint: "DRBNet/single_image_defocus_deblurring.pth"
+
+  dehaze:
+    - id: dehazeformer_in
+      display: DehazeFormer
+      option_text: "dehazing (DehazeFormer)"
+      checkpoint: "DehazeFormer/indoor/dehazeformer-b.pth"
+    - id: xrestormer_dehaze
+      display: X-Restormer (dehaze)
+      option_text: "dehazing (X-Restormer)"
+      checkpoint: "X-Restormer/dehaze_300k.pth"
+    - id: ridcp
+      display: RIDCP
+      option_text: "dehazing (RIDCP)"
+      checkpoint: "RIDCP_dehazing/pretrained_RIDCP.pth"
+      auxiliary: "RIDCP_dehazing/weight_for_matching_dehazing_Flickr.pth"
+
+  derain:
+    - id: xrestormer
+      display: X-Restormer (rain)
+      option_text: "rain streak removal (X-Restormer)"
+      checkpoint: "X-Restormer/derain_155k.pth"
+    - id: restormer_derain
+      display: Restormer (rain)
+      option_text: "rain streak removal (Restormer)"
+      checkpoint: "Restormer/deraining.pth"
+    - id: mprnet_derain
+      display: MPRNet (rain)
+      option_text: "rain streak removal (MPRNet)"
+      checkpoint: "MPRNet/model_deraining.pth"
+
+  denoise:
+    - id: xrestormer_dn
+      display: X-Restormer (denoise)
+      option_text: "denoising (X-Restormer)"
+      checkpoint: "X-Restormer/denoise_300k.pth"
+    - id: swinir_dn50
+      display: SwinIR (sigma 50)
+      option_text: "denoising, strong noise (SwinIR, sigma 50)"
+      checkpoint: "SwinIR/005_colorDN_DFWB_s128w8_SwinIR-M_noise50.pth"
+    - id: swinir_dn15
+      display: SwinIR (sigma 15)
+      option_text: "denoising, mild noise (SwinIR, sigma 15)"
+      checkpoint: "SwinIR/005_colorDN_DFWB_s128w8_SwinIR-M_noise15.pth"
+
+  dejpeg:
+    - id: fbcnn
+      display: FBCNN
+      option_text: "JPEG artifact removal (FBCNN)"
+      checkpoint: "FBCNN/fbcnn_color.pth"
+    - id: swinir_jpeg40
+      display: SwinIR (JPEG 40)
+      option_text: "JPEG artifact removal (SwinIR)"
+      checkpoint: "SwinIR/006_colorCAR_DFWB_s126w7_SwinIR-M_jpeg40.pth"
+
+  brighten:
+    - id: bright_gamma
+      display: Gamma (1.5)
+      option_text: "brightening by gamma correction (gamma 1.5)"
+      checkpoint: "classical (gamma=1.5)"
+    - id: bright_shift
+      display: Brightness Shift (+40)
+      option_text: "brightening by a constant brightness shift (+40)"
+      checkpoint: "classical (+40)"
+    - id: bright_clahe
+      display: CLAHE
+      option_text: "contrast-limited histogram equalization (CLAHE)"
+      checkpoint: "classical (CLAHE)"
+
+  super_resolution:
+    - id: hat_l_x1
+      display: HAT-L
+      option_text: "super-resolution detail restoration, fidelity oriented (HAT-L)"
+      checkpoint: "HAT/HAT-L_SRx4_ImageNet-pretrain.pth"
+    - id: hat_gan_x1
+      display: Real-HAT-GAN
+      option_text: "super-resolution detail restoration, generative (Real-HAT-GAN)"
+      checkpoint: "HAT/Real_HAT_GAN_sharper.pth"
+    - id: osediff_x1
+      display: OSEDiff
+      option_text: "super-resolution detail restoration, one-step diffusion (OSEDiff)"
+      checkpoint: "OSEDiff/osediff.pkl"
+      auxiliary: "OSEDiff/RAM/ram_swin_large_14m.pth"
+    - id: pisasr_x1
+      display: PiSA-SR
+      option_text: "super-resolution detail restoration, one-step diffusion (PiSA-SR)"
+      checkpoint: "PiSA-SR/pisa_sr.pkl"
+
+stop_action:
+  id: stop
+  display: STOP
+  option_text: "stop: return the current image without further processing"

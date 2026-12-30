@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.venv-diffusion/
+venv/
+
+# Weights, checkpoints & datasets
+checkpoints/
+weights/
+pretrained_ckpts/
+data/
+outputs/
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+
+# Logs & scratch
+logs/
+runs/
+wandb/
+*.log
+.DS_Store
+.env
+*.key
+
+# Local deployments and private inputs
+.runtime/
+photos/
+*.sock
+*.tar.gz
