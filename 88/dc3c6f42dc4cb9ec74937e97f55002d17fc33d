@@ -1,0 +1,85 @@
+scripts/train_lora.sh
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-55
+README.md
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-199
+docs/training.md
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-38
+scripts/build_factored_labels.py
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-142
+deploy.sh
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-5
+docs/toolbox.md
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-126
+docs/usage.md
+  s_6a302fb2c96a75::t_550f63065e7ea5 1-80
+.gitignore
+  s_ccc77bbd25a04f::t_a7ba3d36effd54 1-37
+requirements.txt
+  s_ccc77bbd25a04f::t_5ecf35af59f80a 1-17
+requirements/diffusion.txt
+  s_ccc77bbd25a04f::t_3191f6061545ec 1-19
+requirements/tools.txt
+  s_ccc77bbd25a04f::t_80d4ddc195ec21 1-10
+restorejev/actions.py
+  s_ccc77bbd25a04f::t_32ee358defb0a6 1-161
+rj.sh
+  s_ccc77bbd25a04f::t_8f54077eb70b11 1-11
+scripts/deploy.py
+  s_ccc77bbd25a04f::t_5dbdf9921d9f38 1-228
+scripts/fetch_tools.py
+  s_44be1d4c99db42::t_5134e0ef72346f 1-131
+scripts/inference.py
+  s_ccc77bbd25a04f::t_b56c32eda6e1c5 1-53
+scripts/inference.sh
+  s_ccc77bbd25a04f::t_15067af5b22e30 1-11
+tests/expected.jsonl
+  s_6a302fb2c96a75::t_3fdd051fb4e795 1-2
+tests/test_deploy.py
+  s_ccc77bbd25a04f::t_632e745bbee671 1-245
+tests/test_smoke.py
+  s_aaa440e331af98::t_3ea867d1f877df 1-141
+tools/__init__.py
+  s_44be1d4c99db42::t_2c20cdf82636b1 1
+tools/download_weights.py
+  s_44be1d4c99db42::t_493b3980307b0a 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "88dc3c6f42dc4cb9ec74937e97f55002d17fc33d",
+  "prompts": {},
+  "sessions": {
+    "s_44be1d4c99db42": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c518-d183-7af1-89b9-34b7c018c980",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "FeiSong123 <xsong2008@126.com>"
+    },
+    "s_6a302fb2c96a75": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5f5-f9fb-7d72-ae3b-8d08ff207438",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "FeiSong123 <xsong2008@126.com>"
+    },
+    "s_aaa440e331af98": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5f6-2dfd-7660-9637-de350da7c56c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "FeiSong123 <xsong2008@126.com>"
+    },
+    "s_ccc77bbd25a04f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0d3-a179-7e12-ad31-7d2ef550d54f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "FeiSong123 <xsong2008@126.com>"
+    }
+  }
+}
