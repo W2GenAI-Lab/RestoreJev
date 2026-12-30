@@ -8,6 +8,17 @@
 
 </div>
 
+<p align="center">
+  <a href="https://w2genai-lab.github.io/RestoreJev/#video">
+    <img src="assets/video/RestoreJev-film-poster.jpg" width="640" alt="Play the RestoreJev video. Which comes first, removing rain or clearing haze?" />
+  </a>
+  <br />
+  <a href="https://w2genai-lab.github.io/RestoreJev/#video"><strong>▶ Watch the 52-second video</strong></a> · <a href="https://raw.githubusercontent.com/W2GenAI-Lab/RestoreJev/main/assets/video/RestoreJev-film-1080p.mp4">MP4 (1080p)</a> · English visuals with optional Chinese subtitles
+</p>
+
+<details>
+<summary>See the two edits and the stopping decision</summary>
+
 <table>
   <thead><tr>
     <th align="center" width="33.333%">Input</th>
@@ -29,6 +40,8 @@
 </table>
 
 *Rain and haze on MiO100. With the fidelity goal, RestoreJev first removes rain, then clears haze and stops. [Inspect each decision](https://w2genai-lab.github.io/RestoreJev/#trace-demo).*
+
+</details>
 
 ## 👥 Authors
 
