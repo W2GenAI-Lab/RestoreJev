@@ -2,7 +2,7 @@
 
 <h1>🖼️ RestoreJev<br/><sub>Learning Agentic Image Restoration with System One Decisions</sub></h1>
 
-### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://w2genai-lab.github.io/RestoreJev/assets/RestoreJev.pdf) · [**🤗 Models**](https://huggingface.co/W2GenAI/RestoreJev)
+### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://arxiv.org/abs/2612.49100) · [**🤗 Models**](https://huggingface.co/W2GenAI/RestoreJev)
 
 [Quick start](#quick-start) · [Interactive gallery](https://w2genai-lab.github.io/RestoreJev/#gallery) · [Toolbox](docs/toolbox.md)
 
@@ -184,11 +184,11 @@ requests and custom tools. For fine-tuning on your own data, see the
 ## 📝 Citation
 
 ```bibtex
-@misc{fei2026restorejev,
-  title = {RestoreJev: Learning Agentic Image Restoration with System One Decisions},
-  author = {Fei, Song and Ye, Tian and Yang, Sicheng and Li, Wenxue and Zhu, Lei},
-  year = {2026},
-  note = {Manuscript}
+@article{fei2026restorejev,
+  title   = {RestoreJev: Learning Agentic Image Restoration with System One Decisions},
+  author  = {Fei, Song and Ye, Tian and Yang, Sicheng and Li, Wenxue and Zhu, Lei},
+  journal = {arXiv preprint arXiv:2612.49100},
+  year    = {2026}
 }
 ```
 
