@@ -1,0 +1,14 @@
+README.md
+  h_3b524421bd7c1d 5,187-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a832acc0a0824e6e2c46f3969182edc57a4321c0",
+  "prompts": {},
+  "humans": {
+    "h_3b524421bd7c1d": {
+      "author": "FeiSong123 <xsong2008@126.com>"
+    }
+  }
+}
