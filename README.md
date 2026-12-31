@@ -4,7 +4,7 @@
 
 ### [**🌐 Website**](https://w2genai-lab.github.io/RestoreJev/) · [**📄 Paper**](https://arxiv.org/abs/2612.49100) · [**🤗 Models**](https://huggingface.co/W2GenAI/RestoreJev)
 
-[Quick start](#quick-start) · [Interactive gallery](https://w2genai-lab.github.io/RestoreJev/#gallery) · [Toolbox](docs/toolbox.md)
+[Quick Start](#quick-start) · [Training & Data](docs/training.md) · [Toolbox](docs/toolbox.md)
 
 </div>
 
@@ -18,29 +18,26 @@ https://github.com/user-attachments/assets/26c2af2e-e007-4b5d-99db-12878e45ca70
 ² The Hong Kong University of Science and Technology  
 \* Corresponding author
 
-## 🌟 What is RestoreJev?
+## 🌟 Overview
 
-RestoreJev learns **which restoration tool to run next and when to stop**.
-At each step, Jev scores 23 tools and STOP in a single forward pass from
-the current image and the selected goal. Only the chosen tool runs.
+**RestoreJev** reformulates agentic image restoration as sequential decision making under Jev's System One paradigm:
 
-One checkpoint supports **fidelity**, **balanced** and **perceptual**
-restoration. Changing the goal can change the order of edits, even on
-the same photograph. [Try the comparison](https://w2genai-lab.github.io/RestoreJev/#compare).
+- **One forward pass per step** — Given the current image and restoration goal, Qwen3.5-9B + rank-256 LoRA scores **23 tools** (8 degradation types) and **STOP** in parallel without text planning or trial executions.
+- **Lookahead supervision** — Trained on offline multi-step trajectories using leaf-to-root value backup and group-first soft targets so the policy anticipates downstream tool interactions and knows when to stop.
+- **One checkpoint, three goals** — Supports **`fidelity`**, **`balanced`**, and **`perceptual`** restoration by changing only the goal phrase.
 
-## 📊 Performance benchmarks
+## 📊 Benchmarks
 
 ![MiO100 restoration quality and inference time](assets/score_time.png)
 
-- **Quality** · On all 1,440 MiO100 images, fidelity mode reaches **21.42 dB** RGB PSNR. Balanced mode has the lowest LPIPS and perceptual mode the highest MANIQA, CLIP-IQA and MUSIQ among the methods compared in the paper.
-- **Speed** · On a shared 48-image timing subset, balanced RestoreJev takes **2.06 s** per image, versus **30.96 s** for AgenticIR and **123.45 s** for 4KAgent. All three systems use preloaded models on one H200.
+- **Quality (1,440 MiO100 images)** — Lowest LPIPS across all three groups in `balanced` mode (`0.247 / 0.229 / 0.318`), highest MANIQA, CLIP-IQA, and MUSIQ across all three groups in `perceptual` mode, and highest reported Y-channel PSNR/SSIM in `fidelity` mode (`21.42 dB` overall RGB PSNR).
+- **Speed (48 MiO100 images, 1× H200, preloaded)** — Balanced RestoreJev averages **2.06 s / image** (`1.75` calls, `0%` discarded), achieving **~60×** speedup over 4KAgent (`123.45 s`) and **~15×** over AgenticIR (`30.96 s`), or **32.1×** over 4KAgent under the same 23 tools (`66.06 s`).
 
-Baseline quality comes from the cited papers. The timing experiments use a
-replacement language planner for both baselines. [Explore the results](https://w2genai-lab.github.io/RestoreJev/#results).
+Explore the interactive comparisons and full benchmark table on the [**Project Page**](https://w2genai-lab.github.io/RestoreJev/#compare).
 
-## 🎨 Gallery
+## 🎨 Visual Results
 
-### Removing rain and haze
+### Rain + Haze (`fidelity`)
 
 <table>
   <thead><tr>
@@ -62,15 +59,13 @@ replacement language planner for both baselines. [Explore the results](https://w
   </tbody>
 </table>
 
-*Rain and haze on MiO100. With the fidelity goal, RestoreJev first removes rain, then clears haze and stops. [Inspect each decision](https://w2genai-lab.github.io/RestoreJev/#trace-demo).*
-
-### Restoring a low-light scene
+### Low Light + Noise (`fidelity`)
 
 <table>
   <thead><tr>
     <th align="center" width="33.333%">Input</th>
     <th align="center" width="33.333%">After X-Restormer</th>
-    <th align="center" width="33.333%">After gamma correction</th>
+    <th align="center" width="33.333%">After Gamma</th>
   </tr></thead>
   <tbody>
     <tr>
@@ -86,9 +81,7 @@ replacement language planner for both baselines. [Explore the results](https://w
   </tbody>
 </table>
 
-*In fidelity mode, RestoreJev denoises the image before brightening it. Scores show RGB PSNR on the full image.*
-
-### Comparing restoration agents
+### Multi-Agent Comparison (MiO100)
 
 <table>
   <thead><tr>
@@ -116,25 +109,17 @@ replacement language planner for both baselines. [Explore the results](https://w
   </tbody>
 </table>
 
-These MiO100 crops show the same regions from the input, the two baseline
-reruns, balanced RestoreJev and the reference. [Compare all three goals on the full images](https://w2genai-lab.github.io/RestoreJev/#compare).
-
-## 🧩 Model architecture
+## 🧩 Method
 
 ![Candidate evaluation and the RestoreJev decision loop](assets/method.png)
 
-During training, RestoreJev learns from the best outcome along each sequence of edits.
-In a rainy night scene, removing rain gives the largest immediate gain,
-but brightening the scene first leads to a better final result.
+At each step, RestoreJev scores all 23 tools and `STOP` in one pass, executes only the chosen tool, and repeats until `STOP` or 6 edits. See [Training & Data Construction](docs/training.md) for the offline trajectory search, goal scorers, and label backup details.
 
-After each edit, Qwen3.5-9B with the RestoreJev adapter scores all actions
-again. The loop ends when the model selects STOP or reaches six decisions.
-
-## Quick start
+## 🚀 Quick Start
 
 ### 1. Installation
 
-Start on Linux x86-64 with Git and Python 3.11 (including `venv`).
+Requires Linux x86-64, Git, and Python 3.11 (with `venv`). Creates `.venv` (router + 21 tools) and `.venv-diffusion` (OSEDiff & PiSA-SR) automatically:
 
 ```bash
 git clone https://github.com/W2GenAI-Lab/RestoreJev.git
@@ -142,44 +127,44 @@ cd RestoreJev
 bash scripts/deploy.sh install
 ```
 
-The installer creates `.venv` for the [router](requirements.txt)
-and 21 tools. Only OSEDiff and PiSA-SR need [older libraries](scripts/requirements/diffusion.txt),
-so they share `.venv-diffusion`. The installer checks out the upstream code and
-applies the ms-swift patch. All commands below select their own environment.
-
 <a id="model-weights"></a>
 
-### 2. Download weights
+### 2. Download Weights
+
+Downloads the [RestoreJev checkpoint](https://huggingface.co/W2GenAI/RestoreJev), Qwen3.5-9B, and the 23-tool weights into `./weights/` (~47 GB total; pass `--adapter-only` for just the 3.28 GB RestoreJev adapter):
 
 ```bash
 python3 -m tools.download_weights --dest weights
 ```
 
-The downloader fetches the [RestoreJev adapter and scoring head](https://huggingface.co/W2GenAI/RestoreJev),
-Qwen3.5-9B, the 4KAgent toolbox, SD 2.1 base and the BERT tokenizer into
-`weights/`. Expect about 47 GB of downloads plus space for extraction.
-Use `--dry-run` to list [sources and paths](docs/toolbox.md) or
-`--adapter-only` to download just RestoreJev (3.28 GB).
-
 ### 3. Inference
 
-Run the bundled example on a BF16-capable NVIDIA GPU.
+Run the bundled example on a BF16-capable NVIDIA GPU (uses relative paths under `./weights/`):
 
 ```bash
 bash scripts/inference.sh
 ```
 
-This restores [the sample photo](assets/t0_s0.jpg) in `balanced` mode, prints
-the selected actions and saves `outputs/restored.png`. To use your own photo,
-choose a new PNG output path and one of `fidelity`, `balanced` or `perceptual`.
+Restore your own image with `--goal fidelity|balanced|perceptual`:
 
 ```bash
-bash scripts/inference.sh --input photo.jpg --output outputs/photo.png --goal fidelity
+bash scripts/inference.sh --input photo.jpg --output outputs/photo.png --goal balanced
 ```
 
-See [additional examples](docs/usage.md) for single-step predictions, repeated
-requests and custom tools. For fine-tuning on your own data, see the
-[training guide](docs/training.md).
+For persistent serving, single-step prediction, or custom tool backends, see [docs/usage.md](docs/usage.md) and [docs/toolbox.md](docs/toolbox.md).
+
+### 4. Training & Data Construction
+
+Build lookahead soft targets from scored restoration trees and fine-tune Qwen3.5-9B with LoRA:
+
+```bash
+source .venv/bin/activate
+python scripts/build_factored_labels.py --trees-jsonl data/trees/train.jsonl --out-jsonl data/restorejev/train.jsonl
+python scripts/build_factored_labels.py --trees-jsonl data/trees/val.jsonl --out-jsonl data/restorejev/val.jsonl
+NPROC=8 bash scripts/train_lora.sh
+```
+
+See [docs/training.md](docs/training.md) for the complete data synthesis pipeline, offline scorers, target formulas, and tree JSONL schema.
 
 ## 📝 Citation
 
@@ -192,15 +177,10 @@ requests and custom tools. For fine-tuning on your own data, see the
 }
 ```
 
-## License and acknowledgments
+## 🪪 License & Acknowledgments
 
-The RestoreJev code is available under the [Apache License 2.0](LICENSE).
-We build on [4KAgent](https://github.com/taco-group/4KAgent),
-[PiSA-SR](https://github.com/csslc/PiSA-SR) and [ms-swift](https://github.com/modelscope/ms-swift).
-See the [toolbox references](docs/toolbox.md) for pinned versions. Upstream models
-and datasets remain subject to their respective terms.
+Code is released under the [Apache License 2.0](LICENSE). We build upon [4KAgent](https://github.com/taco-group/4KAgent), [PiSA-SR](https://github.com/csslc/PiSA-SR), and [ms-swift](https://github.com/modelscope/ms-swift); see [docs/toolbox.md](docs/toolbox.md) for pinned upstream revisions.
 
-## Contact
+## 📬 Contact
 
-For research questions, contact [Song Fei](mailto:sfei285@connect.hkust-gz.edu.cn).
-For installation and inference issues, use [GitHub Issues](https://github.com/W2GenAI-Lab/RestoreJev/issues).
+For research inquiries, contact [Song Fei](mailto:sfei285@connect.hkust-gz.edu.cn). For bugs or setup issues, open a [GitHub Issue](https://github.com/W2GenAI-Lab/RestoreJev/issues).
