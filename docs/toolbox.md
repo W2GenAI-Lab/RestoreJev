@@ -20,21 +20,22 @@ all three files against [adapter.sha256](../scripts/configs/adapter.sha256). To 
 the destination for both download and inference, set `RJ_WEIGHT_DIR` once.
 
 ```bash
-export RJ_WEIGHT_DIR=/path/to/models
+export RJ_WEIGHT_DIR=./weights
 python3 -m tools.download_weights
 bash scripts/inference.sh
 ```
 
 ### Reuse existing assets
 
-Use the following paths if you already have these files. Each override is optional.
-Set `RJ_HOME` to relocate both virtual environments and the `.runtime/` source directory.
+All default paths are relative to the repository root (`./weights/`). Override any
+entry below only if you store models elsewhere. Set `RJ_HOME` to relocate both
+virtual environments and the `.runtime/` source directory.
 
 ```bash
-export RJ_WEIGHTS=/path/to/pretrained_ckpts
-export RJ_QWEN=/path/to/Qwen3.5-9B
-export RJ_SD=/path/to/stable-diffusion-2-1-base
-export RJ_ADAPTER=/path/to/RestoreJev-HF
+export RJ_WEIGHTS=./weights/pretrained_ckpts
+export RJ_QWEN=./weights/qwen
+export RJ_SD=./weights/sd21
+export RJ_ADAPTER=./weights/RestoreJev-HF
 bash scripts/deploy.sh
 ```
 

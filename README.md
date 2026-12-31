@@ -57,7 +57,7 @@ replacement language planner for both baselines. [Explore the results](https://w
     <tr>
       <td align="center">13.39 dB</td>
       <td align="center">14.52 dB</td>
-      <td align="center">21.79 dB · STOP</td>
+      <td align="center">21.78 dB · STOP</td>
     </tr>
   </tbody>
 </table>

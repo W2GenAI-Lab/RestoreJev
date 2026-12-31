@@ -5,7 +5,7 @@ set -euo pipefail
 export RESTOREJEV_DATA_DIR="${RESTOREJEV_DATA_DIR:-./data/restorejev}"
 export DECISION_CHOICE_SLOTS="${DECISION_CHOICE_SLOTS:-26}"
 
-BASE_MODEL="${BASE_MODEL:-Qwen/Qwen3.5-9B}"
+BASE_MODEL="${BASE_MODEL:-./weights/qwen}"
 OUTPUT_DIR="${OUTPUT_DIR:-./checkpoints/restorejev_qwen35_9b_lora}"
 NPROC="${NPROC:-8}"
 

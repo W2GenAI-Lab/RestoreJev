@@ -171,7 +171,8 @@ class RestoreJevRouter:
 
         When `eta > 0`, the router stops early whenever:
             max_{t != STOP} p(t) - p(STOP) < eta
-        (recommended fidelity safety band: eta in [0.03, 0.10], peak at eta = 0.07).
+        (default eta = 0.0 matches the main paper results; optional stopping
+        sensitivity evaluates eta > 0).
         """
         probs, dt = self.score_actions(image=image, goal=goal, actions=actions)
         p_stop = probs.get("stop", 0.0)
